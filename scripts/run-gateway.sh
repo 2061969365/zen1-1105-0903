@@ -36,6 +36,11 @@ if [ -n "${PROXY_URL:-}" ]; then
   export no_proxy="$NO_PROXY"
 fi
 
+# 模型协议覆盖：官方 docs 表标的是模型原生 API（muse-ember 是 /responses），
+# 但同一模型在 /chat/completions 上也工作，且两边免费配额独立。2026-12-09
+# 实测：muse-ember-1.1-free 走 /responses 429，走 chat 200。
+export ZEN_MODEL_PROTOCOLS="${ZEN_MODEL_PROTOCOLS:-muse-ember-1.1-free=chat}"
+
 GW_PID=""
 CF_PID=""
 WATCH_PID=""
